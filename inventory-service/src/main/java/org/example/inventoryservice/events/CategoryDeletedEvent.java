@@ -1,6 +1,11 @@
 package org.example.inventoryservice.events;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+
 public class CategoryDeletedEvent {
-    public CategoryDeletedEvent(Object id) {
-    }
+   private String id ;
 }

@@ -1,7 +1,6 @@
 package org.example.inventoryservice.query.handlers;
 
 
-
 import org.axonframework.queryhandling.QueryHandler;
 
 import org.example.inventoryservice.query.queries.GetAllCategoryQuery;

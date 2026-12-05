@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
-@RequestMapping("Categorys/query")
+@RequestMapping("inventory/query")
 public class CategoryQueryController {
 
     @Autowired

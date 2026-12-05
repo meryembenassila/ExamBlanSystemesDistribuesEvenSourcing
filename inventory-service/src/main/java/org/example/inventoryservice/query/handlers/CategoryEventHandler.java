@@ -1,33 +1,63 @@
 package org.example.inventoryservice.query.handlers;
 
 
-import org.axonframework.queryhandling.QueryHandler;
 
-import org.example.inventoryservice.query.queries.GetAllCategoryQuery;
-import org.example.inventoryservice.query.queries.GetCategoryQuery;
+import org.axonframework.eventhandling.EventHandler;
+
+import org.example.inventoryservice.events.CategoryCreatedEvent;
+import org.example.inventoryservice.events.CategoryDeletedEvent;
+import org.example.inventoryservice.events.CategoryUpdatedEvent;
+
+import org.example.inventoryservice.query.entities.Category;
 import org.example.inventoryservice.query.entities.Category;
 import org.example.inventoryservice.query.repositories.CategoryRepository;
+
+import org.example.inventoryservice.query.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
+import org.springframework.stereotype.Service;
 
 
-@Component
+@Service
+
 public class CategoryEventHandler {
 
     @Autowired
-    CategoryRepository CategoryRepository;
+    CategoryRepository categoryRepository;
 
-    @QueryHandler
-    public List<Category> on(GetAllCategoryQuery getAllAccountsQuery){
-        return CategoryRepository.findAll();
+
+
+
+    @EventHandler
+    public void on(CategoryCreatedEvent event){
+        Category category = new Category();
+        category.setId(event.getId());//!!!!!l'id de event , on le genere pas
+        category.setName(event.getName());
+        category.setDescription(event.getDesciption());
+
+        categoryRepository.save(category);
+
     }
 
-    @QueryHandler
-    public Category on(GetCategoryQuery getCategoryQuery){
-        Category Category = CategoryRepository.findById(getCategoryQuery.getId()).orElse(null);
-        if(Category == null ) throw new RuntimeException("Category not found");
-        return Category;
+
+    @EventHandler
+    public void on(CategoryUpdatedEvent event){
+        Category category = categoryRepository.findById(event.getId()).orElse(null);
+
+        if(category == null) throw new RuntimeException("category not found ");
+
+        category.setName(event.getName());
+        category.setDescription(event.getDesciption());
+        categoryRepository.save(category);
+
+    }
+
+
+    @EventHandler
+    public void on(CategoryDeletedEvent event){
+        Category category = categoryRepository.findById(event.getId()).orElse(null);
+
+        if(category == null) throw new RuntimeException("category not found ");
+        categoryRepository.deleteById(event.getId());
+
     }
 }
