@@ -1,5 +1,6 @@
 package org.example.orderservice.query.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
@@ -17,11 +18,12 @@ import org.example.orderservice.query.model.Produit;
 public class LigneCommande {
 @Id
     private String id;
-    private String quantity;
+    private int quantity;
     private double prixunitaire;
-    private String remise;
+    private double remise;
 
     @ManyToOne
+    @JsonIgnore
     private Commande commande;
 
     private String idProduit;

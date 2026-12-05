@@ -31,7 +31,7 @@ public class Commande {
 
 
     @OneToMany(mappedBy = "commande")
-    @JsonIgnore
+
     private List<LigneCommande> ligneCommandes;
 
 

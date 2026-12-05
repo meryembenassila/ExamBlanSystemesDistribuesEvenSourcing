@@ -1,16 +1,20 @@
 package org.example.orderservice.query.model;
 
 import jakarta.persistence.ManyToOne;
-import org.example.orderservice.query.model.Caterory;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import org.example.orderservice.query.model.Category;
 
+@AllArgsConstructor
+@Data
 public class Produit {
 
     private String id;
     private String name;
     private double price;
     private int quantity;
+
     private ProductStatus status;
 
-    @ManyToOne
-    private Caterory category;
+    private Category category;
 }
