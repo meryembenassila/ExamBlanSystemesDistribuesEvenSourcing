@@ -4,14 +4,10 @@ package org.example.orderservice.query.handlers;
 
 import org.axonframework.eventhandling.EventHandler;
 
-import org.example.orderservice.command.aggregate.CommandeCreatedEvent;
-import org.example.orderservice.command.aggregate.CommandeDeletedEvent;
+import org.example.orderservice.events.CommandeCreatedEvent;
+import org.example.orderservice.events.CommandeDeletedEvent;
 import org.example.orderservice.query.entities.Commande;
 import org.example.orderservice.query.entities.LigneCommande;
-import org.example.orderservice.query.model.Client;
-import org.example.orderservice.query.model.Produit;
-import org.example.orderservice.query.openfeign.CustomerRestClient;
-import org.example.orderservice.query.openfeign.ProduitRestClient;
 import org.example.orderservice.query.repositories.CommandeRepository;
 import org.example.orderservice.query.repositories.LigneCommandeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,14 +32,15 @@ public class OrderEventhandler {
     @EventHandler
     public void on(CommandeCreatedEvent event){
 
-        Commande commande = new Commande();
-        commande.setId(event.getId());//!!!!!l'id de event , on le genere pas
-       commande.setDatecommande(event.getDatecommande());
+
+     Commande commande = new Commande();
+     commande.setId(event.getId());//!!!!!l'id de event , on le genere pas
+        commande.setDatecommande(event.getDatecommande());
        commande.setAdresselivraison(event.getAdresselivraison());
       commande.setDatelivraison(event.getDatelivraison());
       commande.setStatusComande(event.getStatusComande());
       commande.setIdclient(event.getIdclient());
-
+      commandeRepository.save(commande);
 
       List<LigneCommande> ligneCommandes = new ArrayList<>();
         event.getLigneCommandesEvent().forEach(ligneCommandeEvent -> {
@@ -53,17 +50,17 @@ public class OrderEventhandler {
             ligneCommande1.setRemise(ligneCommandeEvent.getRemise());
             ligneCommande1.setPrixunitaire(ligneCommandeEvent.getPrixunitaire());
             ligneCommande1.setIdProduit(ligneCommandeEvent.getIdProduit());
-            ligneCommande1.setCommande(commande);
+            ligneCommande1.setCommande(commande);//!!!!
 
             ligneCommandes.add(ligneCommande1);
 
 
-            ligneCommandeRepository.save(ligneCommande1);
+           ligneCommandeRepository.save(ligneCommande1);
 
 
         });
 
-        commande.setLigneCommandes(ligneCommandes);
+        commande.setLigneCommandes(ligneCommandes);//!!!!!
         commandeRepository.save(commande);
 
 

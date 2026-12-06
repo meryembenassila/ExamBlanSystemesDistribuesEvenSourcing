@@ -1,4 +1,4 @@
-package org.example.orderservice.command.aggregate;
+package org.example.orderservice.events;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

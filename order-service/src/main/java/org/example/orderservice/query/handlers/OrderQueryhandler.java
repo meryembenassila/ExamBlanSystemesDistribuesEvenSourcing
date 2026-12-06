@@ -46,8 +46,9 @@ public class OrderQueryhandler {
             commande.setClient(client);
 
             // !!!!!!!Récupérer les lignes de commande
-            List<LigneCommande> ligneCommandes =
-                    ligneCommandeRepository.findByCommandeId(commande.getId());
+            //List<LigneCommande> ligneCommandes =ligneCommandeRepository.findByCommandeId(commande.getId());
+
+            List<LigneCommande> ligneCommandes = commande.getLigneCommandes();
 
 
             // Récupérer les produits avec OpenFeign

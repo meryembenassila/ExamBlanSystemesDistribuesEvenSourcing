@@ -14,14 +14,8 @@ import java.util.List;
 public class AddNewCommandeRequestDTO {
 
 
-
-
-
-
     private Date datelivraison ;
     private String adresselivraison ;
-
-
     private String idclient;
     private List<LigneCommandeDTO> ligneCommandesdto;
 }

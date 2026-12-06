@@ -9,7 +9,9 @@ import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
 import org.example.orderservice.command.commands.AddCommandeCommand;
 import org.example.orderservice.command.commands.DeleteCommandeCommand;
-import org.example.orderservice.command.commands.LigneCommandeCommand;
+import org.example.orderservice.events.CommandeCreatedEvent;
+import org.example.orderservice.events.CommandeDeletedEvent;
+import org.example.orderservice.events.LigneCommandeEvent;
 import org.example.orderservice.query.entities.StatusComande;
 
 import java.util.Date;

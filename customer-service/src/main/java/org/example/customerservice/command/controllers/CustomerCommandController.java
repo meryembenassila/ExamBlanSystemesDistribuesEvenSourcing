@@ -9,6 +9,7 @@ import org.example.customerservice.command.commands.UpdateCustomerCommand;
 import org.example.customerservice.dtos.AddNewCustomerRequestDTO;
 import org.example.customerservice.dtos.UpdateCustomerDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -28,6 +29,7 @@ public class CustomerCommandController {
     @Autowired
     private EventStore eventStore;
 
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PostMapping("/add")
     public CompletableFuture<String> AddNewCustomer(
             @RequestBody AddNewCustomerRequestDTO request) {

@@ -32,7 +32,7 @@ public class ProduitEventHandler {
         Produit product = new Produit();
         product.setId(event.getId());//!!!!!l'id de event , on le genere pas
         product.setName(event.getName());
-       product.setPrice(event.getPrice());
+        product.setPrice(event.getPrice());
         product.setQuantity(event.getQuantity());
         product.setStatus(event.getStatus());
         Category category = categoryRepository.findById(event.getCategoryId()).orElse(null);
