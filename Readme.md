@@ -1,9 +1,6 @@
 # Examen Systèmes Distribués
 
-Architecture micro-services (CQRS : *Write Side* / *Read Side*) sécurisée avec **Keycloak** (OAuth 2.0 / OpenID Connect), avec un frontend **Angular**.
 
-
----
 
 ## Customer-service
 
